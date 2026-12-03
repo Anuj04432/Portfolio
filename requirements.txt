@@ -1,1 +1,6 @@
 langchain
+langchain-core
+langchain-community
+langchain_openrouter
+langchain_openai
+pydantic
