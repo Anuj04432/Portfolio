@@ -69,7 +69,7 @@ function initContactForm() {
       form.reset();
     } catch (error) {
       console.error("EmailJS submission error:", error);
-      showFeedback("Failed to send message. Please reach out directly to anujwagmore8@gmail.com", "error");
+      showFeedback("Failed to send message. Please reach out directly to anujwagmore835@gmail.com", "error");
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
