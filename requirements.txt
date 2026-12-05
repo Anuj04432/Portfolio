@@ -4,3 +4,12 @@ langchain-community
 langchain_openrouter
 langchain_openai
 pydantic
+pypdf
+fastapi
+beautifulsoup4
+langchain-text-splitters
+dotenv
+chromadb
+langchain_chroma
+sentence-transformers
+langchain_huggingface 
