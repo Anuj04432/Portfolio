@@ -88,6 +88,6 @@ class PortfolioRAG:
 if __name__ == "__main__":
     rag = PortfolioRAG()
     print("Chunks loaded:", rag.chunk_count())
-    reply = rag.ask_llm("Give me a brief summary")
+    reply = rag.ask_llm("Hello")
     print("Answer:", reply.answer)
     print("Sources:", reply.sources)
