@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio AI Assistant Widget</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="chat-widget.css" />
+</head>
+<body>
+  <div class="chatbot-widget" id="portfolioChatWidget" data-chatbot-mounted="true">
+    <button
+      type="button"
+      class="chatbot-toggle-btn"
+      id="chatToggleBtn"
+      aria-label="Open Portfolio AI Assistant"
+      aria-expanded="false"
+      aria-controls="chatPanel"
+    >
+      <span class="chatbot-toggle-icon" aria-hidden="true">
+        <i class="fa-solid fa-robot"></i>
+      </span>
+      <span class="chatbot-toggle-label">Ask AI</span>
+    </button>
+
+    <section
+      class="chatbot-panel"
+      id="chatPanel"
+      role="dialog"
+      aria-label="Anuj Wagmore Portfolio AI Assistant"
+      aria-hidden="true"
+    >
+      <header class="chatbot-header">
+        <div class="chatbot-header-info">
+          <div class="chatbot-avatar" aria-hidden="true">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <div>
+            <h2 class="chatbot-title">Anuj's AI Assistant</h2>
+            <p class="chatbot-subtitle">
+              <span class="chatbot-status-dot" aria-hidden="true"></span>
+              <span>Ask about projects, skills &amp; experience</span>
+            </p>
+          </div>
+        </div>
+        <div class="chatbot-header-actions">
+          <button
+            type="button"
+            class="chatbot-icon-btn"
+            id="chatClearBtn"
+            title="Clear chat"
+            aria-label="Clear chat"
+          >
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+          <button
+            type="button"
+            class="chatbot-icon-btn"
+            id="chatCloseBtn"
+            title="Close chat"
+            aria-label="Close chat"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </header>
+
+      <div class="chatbot-messages" id="chatMessages" aria-live="polite"></div>
+
+      <div class="chatbot-suggestions" id="chatSuggestions" aria-label="Suggested questions">
+        <button type="button" class="chatbot-chip" data-question="What projects has Anuj built?">Projects</button>
+        <button type="button" class="chatbot-chip" data-question="What are Anuj's core AI and ML skills?">Skills</button>
+        <button type="button" class="chatbot-chip" data-question="Tell me about Anuj's open-source contributions.">Open Source</button>
+        <button type="button" class="chatbot-chip" data-question="How can I contact Anuj or view his LinkedIn?">Contact</button>
+      </div>
+
+      <form class="chatbot-form" id="chatForm">
+        <input
+          type="text"
+          id="chatInput"
+          class="chatbot-input"
+          placeholder="Ask about Anuj's projects, skills..."
+          maxlength="1000"
+          autocomplete="off"
+          required
+        />
+        <button
+          type="submit"
+          id="chatSendBtn"
+          class="chatbot-send-btn"
+          aria-label="Send message"
+        >
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </section>
+  </div>
+
+  <script src="chat-widget.js"></script>
+</body>
+</html>
