@@ -42,7 +42,7 @@
           <span class="chatbot-toggle-label">Ask AI</span>
         </button>
 
-        <section
+        <div
           class="chatbot-panel"
           id="chatPanel"
           role="dialog"
@@ -54,11 +54,11 @@
               <div class="chatbot-avatar" aria-hidden="true">
                 <i class="fa-solid fa-brain"></i>
               </div>
-              <div>
+              <div class="chatbot-header-text">
                 <h2 class="chatbot-title">Anuj's AI Assistant</h2>
                 <p class="chatbot-subtitle">
                   <span class="chatbot-status-dot" aria-hidden="true"></span>
-                  <span>Ask about projects, skills &amp; experience</span>
+                  <span>Ask about him</span>
                 </p>
               </div>
             </div>
@@ -67,7 +67,7 @@
                 type="button"
                 class="chatbot-icon-btn"
                 id="chatClearBtn"
-                title="Clear chat"
+                title="New conversation"
                 aria-label="Clear chat"
               >
                 <i class="fa-solid fa-rotate-right"></i>
@@ -112,19 +112,39 @@
               <i class="fa-solid fa-paper-plane"></i>
             </button>
           </form>
-        </section>
+        </div>
       </div>
     `;
   }
 
-  function appendTextWithLinks(container, text) {
+  function appendPlainWithBold(container, text) {
+    const boldPattern = /\*\*([^*]+)\*\*/g;
+    let lastIndex = 0;
+    let match;
+
+    while ((match = boldPattern.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+      }
+      const strong = document.createElement("strong");
+      strong.textContent = match[1];
+      container.appendChild(strong);
+      lastIndex = match.index + match[0].length;
+    }
+
+    if (lastIndex < text.length) {
+      container.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
+  }
+
+  function appendFormattedMessage(container, text) {
     const urlPattern = /(https?:\/\/[^\s)<>]+)/g;
     let lastIndex = 0;
     let match;
 
     while ((match = urlPattern.exec(text)) !== null) {
       if (match.index > lastIndex) {
-        container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+        appendPlainWithBold(container, text.slice(lastIndex, match.index));
       }
 
       const rawUrl = match[0];
@@ -145,7 +165,7 @@
     }
 
     if (lastIndex < text.length) {
-      container.appendChild(document.createTextNode(text.slice(lastIndex)));
+      appendPlainWithBold(container, text.slice(lastIndex));
     }
   }
 
@@ -180,7 +200,7 @@
     function addMessage(role, text) {
       const bubble = document.createElement("div");
       bubble.className = `chatbot-message ${role}`;
-      appendTextWithLinks(bubble, text);
+      appendFormattedMessage(bubble, text);
       messagesEl.appendChild(bubble);
       scrollToBottom();
       return bubble;
